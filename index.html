@@ -37,7 +37,7 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--lime)}
 .light h2 em,.on-light em{color:var(--leaf)}
 .kick{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--leaf)}
 .kick svg{width:15px;height:15px}
-.btn{display:inline-flex;align-items:center;gap:10px;font-weight:700;border-radius:999px;padding:15px 26px;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:var(--sans)}
+.btn{display:inline-flex;align-items:center;gap:10px;white-space:nowrap;font-weight:700;border-radius:999px;padding:15px 26px;font-size:16px;transition:transform .2s,box-shadow .2s,background .2s;cursor:pointer;border:0;font-family:var(--sans)}
 .btn:hover{transform:translateY(-2px)}
 .btn svg{width:17px;height:17px}
 .b-lime{background:var(--lime);color:var(--navy)}
@@ -50,7 +50,7 @@ h1 em,h2 em{font-style:italic;font-weight:400;color:var(--lime)}
 /* top bar */
 .top{background:var(--navy);color:rgba(255,255,255,.85);font-size:13.5px}
 .top .wrap{display:flex;justify-content:space-between;gap:16px;padding:9px 0;flex-wrap:wrap}
-.top span{display:inline-flex;align-items:center;gap:8px}
+.top span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .top svg{width:14px;height:14px;color:var(--lime)}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 0 rgba(200,39,47,.7);animation:pulse 1.8s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(200,39,47,0)}100%{box-shadow:0 0 0 0 rgba(200,39,47,0)}}
@@ -224,11 +224,13 @@ nav>a:hover{color:var(--blue)}
 .spec .row span{font-size:13.5px;color:var(--muted)}
 .story-bot{background:var(--lime);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 56px;flex-wrap:wrap}
 .story-bot b{font-family:var(--serif);font-size:22px;color:var(--navy)}
+.em-short{display:none}
 .story-bot p{flex:1;min-width:260px;font-weight:600;color:var(--navy);font-size:15px}
 
 /* quote */
 .quote{background:var(--navy);color:#fff;padding:96px 0;position:relative;overflow:hidden}
 .quote::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 400px at 10% 0%,rgba(31,79,156,.6),transparent 70%)}
+.quote .wrap>*,.cov .wrap>*,.faq .wrap>*,.story-top>*,.steps-card>*{min-width:0}
 .quote .wrap{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
 .quote .kick{color:var(--lime)}
 .quote h2{font-size:clamp(36px,4vw,54px);margin:12px 0 16px}
@@ -241,7 +243,8 @@ nav>a:hover{color:var(--blue)}
 .cbox i{width:42px;height:42px;border-radius:12px;background:var(--lime);display:grid;place-items:center;color:var(--navy);flex:none}
 .cbox i svg{width:19px;height:19px}
 .cbox small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.14em;color:var(--lime);text-transform:uppercase}
-.cbox b{font-size:16.5px}
+.cbox b{font-size:16.5px;overflow-wrap:anywhere}
+.cbox span{min-width:0}
 form.qf{background:var(--paper);color:var(--ink);border-radius:26px;padding:30px}
 .qf .intro{font-family:var(--serif);font-size:21px;margin-bottom:16px}
 .qf .grp{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:800;letter-spacing:.14em;color:var(--leaf);text-transform:uppercase;margin:18px 0 10px}
@@ -308,8 +311,7 @@ footer{background:var(--cream);padding:40px 0 26px}
 }
 @media (max-width:620px){
   body{font-size:16px}
-  .top .wrap span:nth-child(2){display:none}
-  .callus{display:none}
+    .callus{display:none}
   header .btn{padding:11px 16px;font-size:14px}
   .brand b{font-size:17px}.brand small{display:none}
   .seal{width:70px;height:72px;top:20px;right:18px}
@@ -323,6 +325,19 @@ footer{background:var(--cream);padding:40px 0 26px}
   form.qf{padding:22px}
   .trust,.fgrid{grid-template-columns:1fr}
   .promise .wrap{grid-template-columns:1fr}
+  .top .wrap{justify-content:space-between;flex-wrap:nowrap}
+  .top .wrap>span:first-child{display:none}
+  .top .wrap span:nth-child(2){display:inline-flex}
+  header .btn .full{display:none}
+  .story-bot .btn{width:100%;justify-content:center;font-size:14px;padding:14px 16px;overflow-wrap:anywhere}
+  .map .mcard{left:12px;top:auto;bottom:12px;padding:10px 12px}
+  .map .mcard b{font-size:14px}
+  .quote .wrap{gap:36px}
+  .cbox b{font-size:13.5px}
+  .hide-s{display:none}
+  .em-full{display:none}.em-short{display:inline}
+  .story-bot .btn{white-space:normal}
+  .hero h1{font-size:34px}
 }
 </style>
 </head>
@@ -331,7 +346,7 @@ footer{background:var(--cream);padding:40px 0 26px}
 <div class="top">
   <div class="wrap">
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Serving Whitecourt, Fox Creek, Swan Hills &amp; nearby areas</span>
-    <span><span class="dot"></span>24/7 emergency cleaning available</span>
+    <span><span class="dot"></span>24/7 emergency cleaning<em class="hide-s" style="font-style:normal">&nbsp;available</em></span>
     <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><a href="tel:7807066585"><b>780-706-6585</b></a></span>
   </div>
 </div>
@@ -348,7 +363,7 @@ footer{background:var(--cream);padding:40px 0 26px}
       <a href="#why">Why us</a>
       <a href="#faq">FAQ</a>
       <a class="callus" href="tel:7807066585"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></i><span><small>Call us</small><b>780-706-6585</b></span></a>
-      <a class="btn b-navy" href="#quote">Get a Free Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn b-navy" href="#quote"><span class="full">Get a&nbsp;</span>Free Quote <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </nav>
   </div>
 </header>
@@ -558,7 +573,7 @@ footer{background:var(--cream);padding:40px 0 26px}
       <div class="story-bot">
         <b>Get in Touch</b>
         <p>Need a dependable cleaning crew in the Whitecourt region? Send us a note and we'll get back to you.</p>
-        <a class="btn b-navy" href="mailto:albertacompletecleaning@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>albertacompletecleaning@gmail.com</a>
+        <a class="btn b-navy" href="mailto:albertacompletecleaning@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span class="em-full">albertacompletecleaning@gmail.com</span><span class="em-short">Email us</span></a>
       </div>
     </div>
   </div>
